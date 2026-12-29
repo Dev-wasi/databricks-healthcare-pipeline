@@ -1,0 +1,29 @@
+bundle:
+  name: databricks_healthcare_pipeline
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog_name:
+    default: main
+  schema_prefix:
+    default: dev_hc
+  schedule_status:
+    default: PAUSED
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalog_name: main
+      schema_prefix: dev_hc
+      schedule_status: PAUSED
+
+  prod:
+    mode: production
+    variables:
+      catalog_name: main
+      schema_prefix: prod_hc
+      schedule_status: UNPAUSED
