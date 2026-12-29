@@ -3,4 +3,4 @@ resources:
     icu_monitoring_dashboard:
       display_name: "ICU Critical Alerts & KPIs (${bundle.target})"
       file_path: ../dashboards/icu_dashboard.lvdash.json
-      warehouse_id: "<your-sql-warehouse-id>"
+      warehouse_id: "7474658126614064"
