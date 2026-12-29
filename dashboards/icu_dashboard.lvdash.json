@@ -1,0 +1,209 @@
+{
+  "datasets": [
+    {
+      "name": "1d5e7c6c",
+      "displayName": "critical_alerts",
+      "queryLines": [
+        "SELECT * FROM main.dev_hc_gold.icu_critical_alerts ORDER BY event_ts DESC;"
+      ]
+    },
+    {
+      "name": "83a4a416",
+      "displayName": "department_kpis",
+      "queryLines": [
+        "SELECT * FROM main.dev_hc_gold.department_kpis;"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "8e34cb97",
+      "displayName": "Untitled page",
+      "layout": [
+        {
+          "widget": {
+            "name": "95fc79ff",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "83a4a416",
+                  "fields": [
+                    {
+                      "name": "count(*)",
+                      "expression": "COUNT(`*`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "count(*)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 3,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "a9310cf9",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "83a4a416",
+                  "fields": [
+                    {
+                      "name": "department",
+                      "expression": "`department`"
+                    },
+                    {
+                      "name": "sum(avg_heart_rate)",
+                      "expression": "SUM(`avg_heart_rate`)"
+                    },
+                    {
+                      "name": "sum(avg_spo2)",
+                      "expression": "SUM(`avg_spo2`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "department",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "sum(avg_heart_rate)"
+                    },
+                    {
+                      "fieldName": "sum(avg_spo2)"
+                    }
+                  ]
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 5,
+            "width": 9,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "1e4cac49",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "1d5e7c6c",
+                  "fields": [
+                    {
+                      "name": "patient_id",
+                      "expression": "`patient_id`"
+                    },
+                    {
+                      "name": "patient_name_masked",
+                      "expression": "`patient_name_masked`"
+                    },
+                    {
+                      "name": "department",
+                      "expression": "`department`"
+                    },
+                    {
+                      "name": "heart_rate",
+                      "expression": "`heart_rate`"
+                    },
+                    {
+                      "name": "spo2",
+                      "expression": "`spo2`"
+                    },
+                    {
+                      "name": "alert_level",
+                      "expression": "`alert_level`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "patient_id"
+                  },
+                  {
+                    "fieldName": "patient_name_masked"
+                  },
+                  {
+                    "fieldName": "department"
+                  },
+                  {
+                    "fieldName": "heart_rate"
+                  },
+                  {
+                    "fieldName": "spo2"
+                  },
+                  {
+                    "fieldName": "alert_level"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 5
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
