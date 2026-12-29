@@ -3,14 +3,14 @@ resources:
     healthcare_icu_job:
       name: "healthcare_icu_${bundle.target}_job"
       schedule:
-        quartz_cron_expression: "0 0/30 * * * ?"   # Har 30 minute mein
+        quartz_cron_expression: "0 0/30 * * * ?"
         timezone_id: "Asia/Karachi"
         pause_status: ${var.schedule_status}
 
       tasks:
         - task_key: bronze_ingest
           notebook_task:
-            notebook_path: ../notebooks/01_bronze_ingest
+            notebook_path: ../notebooks/01_bronze_ingest.ipynb
             base_parameters:
               catalog_name: ${var.catalog_name}
               schema_prefix: ${var.schema_prefix}
@@ -19,7 +19,7 @@ resources:
           depends_on:
             - task_key: bronze_ingest
           notebook_task:
-            notebook_path: ../notebooks/02_silver_clean_and_dq
+            notebook_path: ../notebooks/02_silver_clean_and_dq.ipynb
             base_parameters:
               catalog_name: ${var.catalog_name}
               schema_prefix: ${var.schema_prefix}
@@ -28,7 +28,7 @@ resources:
           depends_on:
             - task_key: silver_clean_and_dq
           notebook_task:
-            notebook_path: ../notebooks/03_silver_patient_scd2
+            notebook_path: ../notebooks/03_silver_patient_scd2.ipynb
             base_parameters:
               catalog_name: ${var.catalog_name}
               schema_prefix: ${var.schema_prefix}
@@ -37,7 +37,7 @@ resources:
           depends_on:
             - task_key: silver_patient_scd2
           notebook_task:
-            notebook_path: ../notebooks/04_gold_alerts_and_kpis
+            notebook_path: ../notebooks/04_gold_alerts_and_kpis.ipynb
             base_parameters:
               catalog_name: ${var.catalog_name}
               schema_prefix: ${var.schema_prefix}
